@@ -20,7 +20,10 @@ The owner asked sessions to work without asking and log decisions (owner, 2026-1
 5. **Import style in custom code.** Upstream switched from relative imports to `Config/Settings`-style
    paths. Decision: custom `src/` code follows the new style; the one custom test import stays relative,
    like upstream's tests.
-6. **Where this file lives.** `docs/` is upstream's user documentation, so it sits at the repo root next to
+6. **`ci-ok` red after the push.** 8.7.0 added `if: github.repository == 'obsidian-tasks-group/obsidian-tasks'`
+   to `verify.yml`'s `validate` job, so it skips on the fork and `ci-ok` fails. The release workflow has its
+   own build and test steps and published 8.7.0-jb.1 fine. Decision: drop that guard in the fork (PR).
+7. **Where this file lives.** `docs/` is upstream's user documentation, so it sits at the repo root next to
    `STATUS.md`.
 
 Evidence before push: `yarn test` 5209 passed, 5 expected fail (186 files); `yarn run lint:no-fix` 0 errors
