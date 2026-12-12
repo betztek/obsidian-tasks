@@ -1,20 +1,19 @@
 # Status
 
-Updated: 2026-12-11
+Updated: 2026-12-12
 
 ## Now
 
-`custom` is on upstream 8.6.0; latest release 8.6.0-jb.2 (2026-11-08). Since then only a docs commit
-(not worth a release). Upstream 8.7.0 is out (2026-11-25). CI: `verify.yml`, aggregate job `ci-ok`.
+`custom` is on upstream 8.7.0; release 8.7.0-jb.1 (2026-12-12). CI: `verify.yml`, aggregate job `ci-ok`.
 
 ## Next session
 
 1. Check the cloud environment is the project's intended one (on 2026-12-11 a session got the wrong one).
-2. Run "check upstream" (skill `upstream-sync`) for 8.7.0; stop at the check and report.
+2. Confirm the 8.7.0-jb.1 release workflow succeeded and the release has `main.js`, `manifest.json`, `styles.css`.
 
 ## Next
 
-- [ ] Sync to 8.7.0 once approved, then bump Tasks-parity's pin to the same tag.
+- [ ] Tasks-parity pin bump to 8.7.0 (done in the same session if its PR merged; check that repo's STATUS).
 
 ## Blocked
 
@@ -22,7 +21,10 @@ Updated: 2026-12-11
 
 ## Owner
 
-- (none)
+- Update Tasks (JB) via BRAT to 8.7.0-jb.1. Check in Obsidian: a `tasks` query with an overdue task shows the
+  postpone button and, with the fork's "postpone overdue to today" setting on, moves it to today; Settings tab
+  opens and the fork's setting is there; the new Change status/priority commands work on a multi-line
+  selection. Rollback: BRAT "frozen version" 8.6.0-jb.2 (crosses an upstream version, see CLAUDE.md).
 
 ## Dead ends
 
@@ -30,4 +32,5 @@ Updated: 2026-12-11
 
 ## Done (recent)
 
+- 2026-12-12 Synced `custom` from 8.6.0 to 8.7.0; released 8.7.0-jb.1. Decisions in `DECISIONS.md`.
 - 2026-12-11 CLAUDE.md aligned with dev-conventions; procedures moved to skills; SessionStart hook; `ci-ok` job.
