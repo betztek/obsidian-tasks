@@ -40,3 +40,13 @@ jobs:
             main.js
             manifest.json
             styles.css
+
+  # Single required check: stays the same name if jobs are added later.
+  ci-ok:
+    if: always()
+    needs: [validate]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All required jobs passed
+        run: |
+          test "${{ needs.validate.result }}" = "success"
