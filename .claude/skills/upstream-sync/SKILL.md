@@ -21,11 +21,17 @@ then `git fetch upstream --tags`.
      release notes, grouped as features / fixes / breaking changes.
    - Flag upstream changes to files that the custom commits modify
      (`git diff --stat <base>..<latest> -- $(git diff --name-only <base>..custom)`).
+   - Open PRs into `custom`: `gh api 'repos/betztek/obsidian-tasks/pulls?state=open&base=custom' --jq '.[]|[.number,.title]|@tsv'`.
+     A PR opened before the sync sits on the old commits, so afterwards its diff fills with upstream changes.
+     List each; the owner merges or closes it before the sync, or it gets rebased onto the new `custom` after.
    - Recommend sync now or skip, with reasons.
    - Change nothing. Wait for an explicit OK in this session ("sync", "go ahead", "sync to 8.7.0").
      If "check upstream" was the request, stop here. A new session never acts on an OK from an earlier one.
 2. Rebase `custom` onto the chosen tag: `git rebase --onto <tag> <base-tag> custom`. Resolve conflicts in
-   favor of keeping the custom changes; list every conflict and how it was resolved.
+   favor of keeping the custom changes; list every conflict and how it was resolved. Expect one conflict in
+   `manifest.json` on the identity commit (upstream bumps its version); keep the custom side and the old
+   `chore(custom): version` commits then apply cleanly. Don't drop those commits: each one's diff expects the
+   version the previous one left, so dropping one adds a conflict (tested 2026-12-13).
 3. Run `yarn install --frozen-lockfile`, `yarn test`, `yarn run lint:no-fix`, `yarn run build`.
 4. Set `manifest.json` version to `<tag>-jb.1` and commit it (`chore(custom): version <tag>-jb.1`).
 5. Only if step 3 is green: `git push --force-with-lease origin custom`. Never push `main` or tags.

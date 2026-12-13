@@ -28,3 +28,11 @@ The owner asked sessions to work without asking and log decisions (owner, 2026-1
 
 Evidence before push: `yarn test` 5209 passed, 5 expected fail (186 files); `yarn run lint:no-fix` 0 errors
 (2 upstream warnings); `yarn run build` ok.
+
+## 2026-12-13 old version-bump commits in the stack
+
+1. **Drop old `chore(custom): version` commits at each sync?** The owner left this to Claude
+   (owner, 2026-12-13). A trial rebase of the stack onto a fake next tag (8.7.0 with its version bumped)
+   gave 1 conflict with every commit kept, and 2 with `8.6.0-jb.2` dropped: each bump's diff expects the
+   previous bump's version. `0e1a754e1` also carries `DECISIONS.md` and `STATUS.md` changes, so it can't be
+   dropped whole. Decision: keep them; the skill says so.
