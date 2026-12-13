@@ -128,12 +128,16 @@ If a requested change would cross that line, stop and say so before implementing
   A one-commit change gets a normal PR instead.
 - Done and checks pass: mark it ready (`gh api -X POST repos/betztek/obsidian-tasks/pulls/<n>/ccr/ready_for_review`)
   and ask the owner to approve. Abandoned: close it with a one-line reason as a comment.
-- Claude merges after the owner approves, with a merge commit (`gh api -X PUT
-  repos/betztek/obsidian-tasks/pulls/<n>/merge -f merge_method=merge`), never locally. Merge commits are
-  fine for the stack: `git rebase --onto` in the sync drops them and replays the commits linearly.
+- Claude merges after the owner approves, squashed (`gh api -X PUT repos/betztek/obsidian-tasks/pulls/<n>/merge
+  -f merge_method=squash -f commit_title='<type>(custom): …'`), never locally. One PR becomes one `(custom)`
+  commit, so the stack stays small and each sync rebase has fewer commits to conflict. GitHub fills the body
+  from the PR's commit messages, which keeps the `Claude-Session:` trailers. Exception to dev-conventions'
+  merge commits: the sync rewrites `custom` anyway. (owner, 2026-12-13)
 - Merge only with `ci-ok` (`verify.yml`) green on the PR's current head; pending is not green. The owner
   overrides only by naming the failure; record the reason in the merge commit.
-- After a merge, confirm GitHub deleted the head branch; report it if not.
+- After a merge, confirm GitHub deleted the head branch; report it if not. A squashed branch's commits never
+  reach `custom`, so more work in the same session starts on a fresh branch from `custom`, and a leftover
+  squashed branch shows up as "commits not on `custom`" without being stranded work.
 - Commit messages: conventional, scoped `(custom)`, e.g. `feat(custom): …`. Keep the `Claude-Session:` trailer.
 
 ## Status

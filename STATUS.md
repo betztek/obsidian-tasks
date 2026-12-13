@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-12-12
+Updated: 2026-12-13
 
 ## Now
 
@@ -28,9 +28,11 @@ Updated: 2026-12-12
 
 ## Dead ends
 
-- (none yet)
+- Dropping old `chore(custom): version` commits during a sync to shrink the stack: adds a `manifest.json`
+  conflict instead of saving one (trial rebase onto a fake 8.8.0, 2026-12-13). Leave them in.
 
 ## Done (recent)
 
+- 2026-12-13 PRs into `custom` are squash-merged; `upstream-sync` lists open PRs before a sync.
 - 2026-12-12 Synced `custom` from 8.6.0 to 8.7.0; released 8.7.0-jb.1. Decisions in `DECISIONS.md`.
 - 2026-12-11 CLAUDE.md aligned with dev-conventions; procedures moved to skills; SessionStart hook; `ci-ok` job.
